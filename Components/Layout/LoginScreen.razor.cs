@@ -7,6 +7,7 @@ namespace StudentGradeManager.Components.Layout
     {
         // Event callback to notify the parent component when login or PIN creation is successful.
         [Parameter] public EventCallback OnSuccess { get; set; }
+        [Parameter] public bool IsLocked { get; set; }
 
         private string pin = "";
         private string answer = "";

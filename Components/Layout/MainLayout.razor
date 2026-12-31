@@ -6,7 +6,7 @@ It contains the navigation menu and the content area where pages will be rendere
 <div class="app @(AppData.IsDark ? "dark" : "")">
     @if (!isLoggedIn || isLocked)
     {
-        <LoginScreen OnSuccess="ShowApp" />
+        <LoginScreen OnSuccess="ShowApp" IsLocked="isLocked" />
     }
 
     @if (isLoggedIn)
@@ -16,6 +16,7 @@ It contains the navigation menu and the content area where pages will be rendere
             <div class="menu">
                 <h4>Grade Manager</h4>
                 <NavLink href="">Students</NavLink>
+                <NavLink href="settings">Settings</NavLink>
                 <button @onclick="ToggleTheme">Light / Dark</button>
                 <button @onclick="Lock">Lock</button>
                 <button @onclick="Logout">Logout</button>

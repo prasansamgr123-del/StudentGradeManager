@@ -3,7 +3,6 @@ body {
     font-family: "Segoe UI", sans-serif;
 }
 
-/* Light theme colours */
 .app {
     --bg: #eef2ff;
     --card: #ffffff;
@@ -15,7 +14,7 @@ body {
     color: var(--text);
 }
 
-    /* Dark theme colours */
+    /* Dark theme */
     .app.dark {
         --bg: #0f172a;
         --card: #1e293b;
@@ -37,7 +36,9 @@ body {
         color: white;
         text-decoration: none;
         padding: 9px 12px;
+        border: 1px solid #6366f1;
         border-radius: 8px;
+        text-align: center;
     }
 
         .menu a.active {

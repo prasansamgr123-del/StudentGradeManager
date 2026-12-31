@@ -19,7 +19,7 @@
     else
     {
         // Normal login flow
-        <h3>Enter PIN</h3>
+        <h3>@(IsLocked ? "App locked" : "Login")</h3>
         <input type="password" placeholder="PIN" @bind="pin" />
         <button @onclick="Login">Login</button>
         <button @onclick="ToggleForgot">Forgot PIN?</button>

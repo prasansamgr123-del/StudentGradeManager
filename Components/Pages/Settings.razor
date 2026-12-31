@@ -1,0 +1,14 @@
+﻿@page "/settings"
+
+<h2>Settings</h2>
+
+<div class="card">
+    <h4>Change PIN</h4>
+    <div class="row-fields">
+        <input type="password" placeholder="Current PIN" @bind="currentPin" />
+        <input type="password" placeholder="New PIN" @bind="newPin" />
+        <input type="password" placeholder="Confirm new PIN" @bind="confirmPin" />
+    </div>
+    <button @onclick="ChangePin">Change PIN</button>
+    <p class="error">@message</p>
+</div>
