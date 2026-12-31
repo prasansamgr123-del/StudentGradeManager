@@ -122,3 +122,43 @@ h1:focus {
     background: lightyellow;
     color: black;
 }
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.row-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.pager {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+td button {
+    margin-right: 6px;
+    padding: 6px 10px;
+}
+
+.workspace {
+    display: flex;
+    flex: 1;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    display: block;
+    color: var(--text);
+}

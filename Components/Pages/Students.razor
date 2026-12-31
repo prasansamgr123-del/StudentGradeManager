@@ -1,0 +1,57 @@
+﻿@page "/"
+
+<h2>Students</h2>
+
+@* Student form *@
+<div class="card">
+    <h4>@(selected == null ? "Add student" : "Edit student")</h4>
+    <div class="row-fields">
+        <input placeholder="Student ID" @bind="studentId" />
+        <input placeholder="Full name" @bind="name" />
+        <input placeholder="Programme" @bind="programme" />
+        <input type="number" min="1" max="8" placeholder="Semester" @bind="semester" />
+    </div>
+    <button @onclick="Save">Save</button>
+    <button @onclick="Clear">Clear</button>
+    <p class="error">@message</p>
+</div>
+
+<input placeholder="Search by name or ID" @bind="searchText" @bind:event="oninput" />
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Programme</th>
+        <th>Semester</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    @* Student rows *@
+    @foreach (Student student in GetPageStudents())
+    {
+        <tr>
+            <td>@student.StudentId</td>
+            <td>@student.Name</td>
+            <td>@student.Programme</td>
+            <td>@student.Semester</td>
+            <td>@(student.IsActive ? "Active" : "Inactive")</td>
+            <td>
+                <button @onclick="() => Edit(student)">Edit</button>
+                <button @onclick="() => ToggleActive(student)">
+                    @(student.IsActive ? "Deactivate" : "Activate")
+                </button>
+                <button @onclick="() => Delete(student)">
+                    @(studentToDelete == student ? "Confirm?" : "Delete")
+                </button>
+            </td>
+        </tr>
+    }
+</table>
+
+@* Pager *@
+<div class="pager">
+    <button @onclick="PreviousPage">Previous</button>
+    <span>Page @currentPage of @GetPageCount()</span>
+    <button @onclick="NextPage">Next</button>
+</div>

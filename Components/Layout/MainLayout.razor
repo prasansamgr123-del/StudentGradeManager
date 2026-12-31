@@ -4,21 +4,25 @@
 It contains the navigation menu and the content area where pages will be rendered. *@
 
 <div class="app @(AppData.IsDark ? "dark" : "")">
-    @if (!isLoggedIn)
+    @if (!isLoggedIn || isLocked)
     {
         <LoginScreen OnSuccess="ShowApp" />
     }
-    else
+
+    @if (isLoggedIn)
     {
-        <div class="menu">
-            <h4>Grade Manager</h4>
-            <NavLink href="">Home</NavLink>
-            <button @onclick="ToggleTheme">Light / Dark</button>
-            <button @onclick="Lock">Lock</button>
-            <button @onclick="Logout">Logout</button>
-        </div>
-        <div class="content">
-            @Body
+        @* Hidden, not removed, while locked, so typed text is kept *@
+        <div class="@(isLocked ? "hidden" : "workspace")">
+            <div class="menu">
+                <h4>Grade Manager</h4>
+                <NavLink href="">Students</NavLink>
+                <button @onclick="ToggleTheme">Light / Dark</button>
+                <button @onclick="Lock">Lock</button>
+                <button @onclick="Logout">Logout</button>
+            </div>
+            <div class="content">
+                @Body
+            </div>
         </div>
     }
 </div>
