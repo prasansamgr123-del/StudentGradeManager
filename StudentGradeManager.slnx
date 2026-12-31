@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="StudentGradeManager.csproj" />
+  <Project Path="StudentGradeManager.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

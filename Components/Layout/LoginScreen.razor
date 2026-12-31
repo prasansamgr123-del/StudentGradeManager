@@ -1,0 +1,30 @@
+﻿<div class="login-box">
+    @if (AppData.Pin == "")
+    {
+        // First time setup
+        <h3>Create your PIN</h3>
+        <input type="password" placeholder="New PIN" @bind="pin" />
+        <input placeholder="Security answer: your first school?" @bind="answer" />
+        <button @onclick="CreatePin">Create</button>
+    }
+    else if (isForgot)
+    {
+        // Forgot PIN flow
+        <h3>Reset PIN</h3>
+        <input placeholder="What was your first school?" @bind="answer" />
+        <input type="password" placeholder="New PIN" @bind="pin" />
+        <button @onclick="ResetPin">Reset</button>
+        <button @onclick="ToggleForgot">Back</button>
+    }
+    else
+    {
+        // Normal login flow
+        <h3>Enter PIN</h3>
+        <input type="password" placeholder="PIN" @bind="pin" />
+        <button @onclick="Login">Login</button>
+        <button @onclick="ToggleForgot">Forgot PIN?</button>
+    }
+
+    @* Shows error messages *@
+    <p class="error">@message</p>
+</div>
